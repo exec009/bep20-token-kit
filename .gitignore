@@ -1,0 +1,45 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+
+# Editor and tool config
+.history
+.claude/
+.idea/
+.vscode/
+
+# Test artifacts
+.hypothesis/
+
+# Build artifacts (Brownie / Hardhat)
+build/
+artifacts/
+cache/
+typechain/
+typechain-types/
+
+# Reports
+reports/
+
+# Environment
+.env
+.env.*
+*.env
+
+# Node
+node_modules/
+
+# Image and binary assets
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.gif
+
+# Data files
+*.csv
+*.xlsx
+*.xls
+
+# Logs
+*.log
