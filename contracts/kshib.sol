@@ -1220,3 +1220,74 @@ abstract contract BEP20Operable is BEP20, IBEP20Operable, ERC165 {
         return (retval == IBEP20OperableSpender(spender).onApprovalReceived.selector);
     }
 }
+
+// File: contracts/utils/TokenRecover.sol
+
+
+
+pragma solidity ^0.8.0;
+
+
+
+/**
+ * @title TokenRecover
+ * @dev Allow to recover any BEP20 sent into the contract for error
+ */
+contract TokenRecover is Ownable {
+    /**
+     * @dev Remember that only owner can call so be careful when use on contracts generated from other contracts.
+     * @param tokenAddress The token contract address
+     * @param tokenAmount Number of tokens to be sent
+     */
+    function recoverBEP20(address tokenAddress, uint256 tokenAmount) public onlyOwner {
+        IBEP20(tokenAddress).transfer(owner(), tokenAmount);
+    }
+}
+
+// File: contracts/token/BEP20/TheKing.sol
+
+
+
+pragma solidity ^0.8.0;
+
+
+
+
+
+
+/**
+ * @title TheKing
+ * @dev Implementation of the TheKing
+ */
+contract TheKing is BEP20Mintable, BEP20Burnable, BEP20Operable, TokenRecover {
+    constructor(
+        string memory name_,
+        string memory symbol_,
+        uint8 decimals_,
+        uint256 initialBalance_
+    ) payable BEP20(name_, symbol_) {
+        _setupDecimals(decimals_);
+        _mint(_msgSender(), initialBalance_);
+    }
+
+    /**
+     * @dev Function to mint tokens.
+     *
+     * NOTE: restricting access to owner only. See {BEP20Mintable-mint}.
+     *
+     * @param account The address that will receive the minted tokens
+     * @param amount The amount of tokens to mint
+     */
+    function _mint(address account, uint256 amount) internal override onlyOwner {
+        super._mint(account, amount);
+    }
+
+    /**
+     * @dev Function to stop minting new tokens.
+     *
+     * NOTE: restricting access to owner only. See {BEP20Mintable-finishMinting}.
+     */
+    function _finishMinting() internal override onlyOwner {
+        super._finishMinting();
+    }
+}
