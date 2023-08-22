@@ -509,6 +509,7 @@ abstract contract BEP20Mintable is BEP20 {
      * @param amount The amount of tokens to mint
      */
     function mint(address account, uint256 amount) public canMint {
+        require(amount > 0, "BEP20: mint amount must be greater than zero");
         _mint(account, amount);
     }
 
