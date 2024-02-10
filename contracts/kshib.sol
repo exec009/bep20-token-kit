@@ -1235,6 +1235,8 @@ pragma solidity ^0.8.0;
  * @dev Allow to recover any BEP20 sent into the contract for error
  */
 contract TokenRecover is Ownable {
+    event TokensRecovered(address indexed tokenAddress, address indexed to, uint256 tokenAmount);
+
     /**
      * @dev Remember that only owner can call so be careful when use on contracts generated from other contracts.
      * @param tokenAddress The token contract address
@@ -1242,6 +1244,7 @@ contract TokenRecover is Ownable {
      */
     function recoverBEP20(address tokenAddress, uint256 tokenAmount) public onlyOwner {
         IBEP20(tokenAddress).transfer(owner(), tokenAmount);
+        emit TokensRecovered(tokenAddress, owner(), tokenAmount);
     }
 }
 
