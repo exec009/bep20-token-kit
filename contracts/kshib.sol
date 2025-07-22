@@ -1263,7 +1263,8 @@ pragma solidity ^0.8.0;
 
 /**
  * @title TheKing
- * @dev Implementation of the TheKing
+ * @dev BEP20 token combining mintable, burnable, operable, and recovery extensions.
+ *      Ownership is required to mint; minting can be permanently disabled via finishMinting.
  */
 contract TheKing is BEP20Mintable, BEP20Burnable, BEP20Operable, TokenRecover {
     constructor(
